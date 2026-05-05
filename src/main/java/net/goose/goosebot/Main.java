@@ -1,17 +1,20 @@
 package net.goose.goosebot;
 
-import io.github.cdimascio.dotenv.Dotenv;
 import net.dv8tion.jda.api.JDABuilder;
+import net.dv8tion.jda.api.requests.GatewayIntent;
+import net.goose.goosebot.listeners.CommandListener;
 
 public class Main {
     public static void main(String[] args) {
         try {
-            Dotenv dotenv = Dotenv.load();
-            String token = dotenv.get("TOKEN");
-            if (token == null || token.isEmpty()) {
-                throw new IllegalArgumentException("Bot token is missing. Set the TOKEN environment variable.");
-            }
-            JDABuilder.createDefault(token).build();
+            BotConfig config = BotConfig.getInstance();
+            String token = config.getToken();
+
+            JDABuilder.createDefault(token)
+                    .enableIntents(GatewayIntent.MESSAGE_CONTENT)
+                    .addEventListeners(new CommandListener())
+                    .build();
+
             System.out.println("Bot is now online!");
         } catch (Exception e) {
             e.printStackTrace();
