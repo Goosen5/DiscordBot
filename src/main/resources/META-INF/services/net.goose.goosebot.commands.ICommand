@@ -1,3 +1,4 @@
 net.goose.goosebot.commands.PingCommand
 net.goose.goosebot.commands.HelpCommand
 net.goose.goosebot.commands.JokeCommand
+net.goose.goosebot.commands.PollCommand

@@ -31,24 +31,26 @@ public class CommandManager {
     public void handleCommand(MessageReceivedEvent event) {
         String message = event.getMessage().getContentRaw();
 
-        //check for prefix
+        // Check for prefix
         if (!message.startsWith("!")) {
             return;
         }
 
-        //parse command and arguments
+        // Parse command and arguments
         String[] parts = message.substring(1).split(" ");
         String commandName = parts[0].toLowerCase();
         String[] args = new String[parts.length - 1];
         System.arraycopy(parts, 1, args, 0, args.length);
 
-        //execute the command
+        // Execute the command
         ICommand command = commands.get(commandName);
         if (command != null) {
             command.execute(event, args);
-        } else {
-            event.getChannel().sendMessage("Unknown command: " + commandName).queue();
+            return;
         }
+
+        // If no command is found, send "Unknown command" message
+        event.getChannel().sendMessage("Unknown command: " + commandName).queue();
     }
 
     public Map<String, ICommand> getCommands() {
